@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h1>Personal Expense Tracker</h1>
+
+    <nav class="main-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="categories.html">Categories</a>
+      <a href="summary.html" class="active">Summary</a>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <h2>Financial Summary</h2>
+    <p class="dashboard-subtitle">Review your monthly totals and category breakdown.</p>
+
+    <section class="summary-card">
+      <label for="monthFilter">Filter by Month:</label>
+      <select id="monthFilter">
+        <option value="all">All Time</option>
+      </select>
+    </section>
+
+    <section class="summary-cards">
+      <div class="summary-card income-card">
+        <h3>Income</h3>
+        <p id="summaryIncome">¥0</p>
+      </div>
+
+      <div class="summary-card expense-card">
+        <h3>Expenses</h3>
+        <p id="summaryExpenses">¥0</p>
+      </div>
+
+      <div class="summary-card balance-card">
+        <h3>Net Balance</h3>
+        <p id="summaryBalance">¥0</p>
+      </div>
+    </section>
+
+    <section class="recent-transactions">
+      <h2>Expenses by Category</h2>
+      <p id="expenseStatus">Loading summary...</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Transactions</th>
+            <th>Total Amount</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody id="expenseCategoryBody"></tbody>
+      </table>
+    </section>
+
+    <section class="recent-transactions">
+      <h2>Income by Category</h2>
+      <p id="incomeStatus">Loading summary...</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Transactions</th>
+            <th>Total Amount</th>
+            <th>Share</th>
+          </tr>
+        </thead>
+        <tbody id="incomeCategoryBody"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="js/summary.js"></script>
+
+</body>
+</html>

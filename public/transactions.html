@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h1>Personal Expense Tracker</h1>
+
+    <nav class="main-nav">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html" class="active">Transactions</a>
+      <a href="categories.html">Categories</a>
+      <a href="summary.html">Summary</a>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <h2>Transactions</h2>
+    <p class="dashboard-subtitle">Record and manage your daily income and expenses.</p>
+
+    <section class="summary-card">
+      <h3>Record a Transaction</h3>
+      <form id="transactionForm">
+        <div>
+          <label for="type">Type</label>
+          <select id="type" name="type" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="categoryId">Category</label>
+          <select id="categoryId" name="categoryId" required>
+            <option value="">Loading categories...</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="amount">Amount (¥)</label>
+          <input type="number" id="amount" name="amount" step="1" min="1" placeholder="1000" required>
+        </div>
+
+        <div>
+          <label for="description">Description</label>
+          <input type="text" id="description" name="description" placeholder="e.g., Lunch, Train fare, Monthly salary" required>
+        </div>
+
+        <div>
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" name="paymentMethod" required>
+            <option value="Cash">Cash</option>
+            <option value="Credit card">Credit card</option>
+            <option value="Debit card">Debit card</option>
+            <option value="Bank transfer">Bank transfer</option>
+            <option value="Electronic money">Electronic money</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="transactionDate">Date</label>
+          <input type="date" id="transactionDate" name="transactionDate" required>
+        </div>
+
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" name="notes" placeholder="Optional notes...">
+        </div>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section class="recent-transactions">
+      <h2>Recent Transactions</h2>
+      <p id="statusMessage">Loading transactions...</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Payment Method</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="transactionsTableBody"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="js/transactions.js"></script>
+
+</body>
+</html>

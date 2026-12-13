@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Personal Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h1>Personal Expense Tracker</h1>
+
+    <nav class="main-nav">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="categories.html">Categories</a>
+      <a href="summary.html">Summary</a>
+      <button id="logoutButton" class="logout-button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+
+    <h2>Dashboard</h2>
+    <p class="dashboard-subtitle">Welcome to your expense tracker!</p>
+
+    <section class="summary-cards">
+
+      <div class="summary-card income-card">
+        <h3>Total Income</h3>
+        <p id="totalIncome">¥0</p>
+      </div>
+
+      <div class="summary-card expense-card">
+        <h3>Total Expenses</h3>
+        <p id="totalExpenses">¥0</p>
+      </div>
+
+      <div class="summary-card balance-card">
+        <h3>Balance</h3>
+        <p id="balance">¥0</p>
+      </div>
+
+    </section>
+
+    <section class="recent-transactions">
+      <h2>Recent Transactions</h2>
+
+      <p id="recentMessage">
+        Your recent transactions will appear here.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
